@@ -1,0 +1,1180 @@
+/* Fonte Brasika Display */
+@font-face {
+    font-family: 'Brasika Display';
+    src: url('brasika-display-trial.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Reset e configurações base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+/* Top Navbar - Logo Only */
+.top-nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.top-nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-image {
+    height: 60px;
+    width: auto;
+    max-width: 200px;
+    transition: all 0.3s ease;
+}
+
+/* Bottom Navbar - Navigation Links */
+.bottom-nav {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(15px);
+    padding: 0.8rem 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.bottom-nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-link:hover {
+    color: #333;
+    transform: translateY(-1px);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #e67e22;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.social-icon {
+    color: #666;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    color: #e67e22;
+    transform: scale(1.1);
+}
+
+.cart-icon {
+    position: relative;
+    color: #666;
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cart-icon:hover {
+    color: #e67e22;
+    transform: scale(1.1);
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e67e22;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Scroll Effects */
+.top-nav.scrolled {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.top-nav.visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Bottom navbar moves up when top navbar is hidden */
+.bottom-nav.expanded {
+    transform: translateY(-100px); /* Move up to fill the complete gap */
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bottom-nav.contracted {
+    transform: translateY(0);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Main Content */
+.main-content {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 140px; /* Acomoda as duas navbars */
+    transition: padding-top 0.3s ease;
+}
+
+/* Adjust main content when bottom navbar is expanded */
+.main-content.navbar-expanded {
+    padding-top: 60px; /* Reduced padding when top navbar is hidden */
+    transition: padding-top 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Background Elements */
+.background-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.brushstroke {
+    position: absolute;
+    border-radius: 50px;
+    opacity: 0.6;
+}
+
+.brushstroke-1 {
+    width: 200px;
+    height: 80px;
+    background: linear-gradient(45deg, #f4d03f, #f7dc6f);
+    top: 20%;
+    left: 10%;
+    transform: rotate(-15deg);
+}
+
+.brushstroke-2 {
+    width: 150px;
+    height: 60px;
+    background: linear-gradient(135deg, #85c1e9, #aed6f1);
+    top: 30%;
+    right: 15%;
+    transform: rotate(25deg);
+}
+
+.brushstroke-3 {
+    width: 180px;
+    height: 70px;
+    background: linear-gradient(90deg, #f8c471, #f9e79f);
+    top: 50%;
+    left: 5%;
+    transform: rotate(-30deg);
+}
+
+.brushstroke-4 {
+    width: 120px;
+    height: 50px;
+    background: linear-gradient(45deg, #f1948a, #f5b7b1);
+    top: 60%;
+    right: 20%;
+    transform: rotate(45deg);
+}
+
+.brushstroke-5 {
+    width: 160px;
+    height: 65px;
+    background: linear-gradient(135deg, #d5dbdb, #e8f8f5);
+    top: 70%;
+    left: 25%;
+    transform: rotate(-20deg);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    z-index: 2;
+    background: #EDA7BA;
+    height: calc(100vh + 50px); /* Altura total menos as duas navbars */
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+    margin-top: -140px; /* Compensa o padding-top do main-content */
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-slogan {
+    flex: 1;
+    padding-right: 2rem;
+}
+
+.slogan-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 1px;
+}
+
+.slogan-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+}
+
+.hero-carousel {
+    flex: 1;
+    max-width: 500px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: white;
+}
+
+.slide-overlay h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.dot.active {
+    background: white;
+}
+
+.hero-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+.main-card {
+    width: 400px;
+    height: 600px;
+}
+
+.secondary-card {
+    width: 300px;
+    height: 400px;
+    margin-top: 100px;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.collection-title {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1.2;
+}
+
+.cta-button {
+    background: #760026;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Quicksand', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.cta-button:hover {
+    background: #8f0030;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(118, 0, 38, 0.4);
+}
+
+/* Products Section */
+.products-section {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 0;
+    background: white;
+    width: 100%;
+    margin: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.products-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.products-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 3rem;
+    text-align: center;
+    font-family: 'Brasika Display', sans-serif;
+    letter-spacing: 2px;
+}
+
+.products-grid {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.promotion-label {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #000;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.product-info {
+    padding: 1rem;
+    text-align: left;
+}
+
+.product-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    font-family: 'Nunito', sans-serif;
+}
+
+.product-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #e67e22;
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.current-price {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+    font-weight: normal;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        padding-top: 120px; /* Reduz padding para mobile */
+    }
+    
+    .main-content.navbar-expanded {
+        padding-top: 50px; /* Ainda menos padding quando navbar expandida */
+    }
+    
+    .bottom-nav.expanded {
+        transform: translateY(-90px); /* Ajustado para mobile */
+    }
+    
+    .top-nav-container,
+    .bottom-nav-container {
+        padding: 0 1rem;
+    }
+    
+    .logo-image {
+        height: 50px;
+    }
+    
+    .nav-links {
+        gap: 1.5rem;
+    }
+    
+    .nav-link {
+        font-size: 0.9rem;
+    }
+    
+    .nav-icons {
+        gap: 1rem;
+    }
+    
+    .social-icon,
+    .cart-icon {
+        font-size: 1.1rem;
+    }
+    
+    .hero-section {
+        height: calc(100vh - 120px); /* Ajustado para mobile */
+    }
+    
+    .hero-content {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .hero-slogan {
+        padding-right: 0;
+    }
+    
+    .slogan-text {
+        font-size: 3rem;
+    }
+    
+    .slogan-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .hero-section {
+        height: calc(100vh - 100px); /* Ajustado para telas pequenas */
+    }
+    
+    .hero-carousel {
+        max-width: 100%;
+    }
+    
+    .carousel-container {
+        height: 400px;
+    }
+    
+    .main-card {
+        width: 100%;
+        max-width: 350px;
+        height: 500px;
+    }
+    
+    .secondary-card {
+        width: 100%;
+        max-width: 300px;
+        height: 350px;
+        margin-top: 2rem;
+    }
+    
+    .collection-title {
+        font-size: 2rem;
+    }
+    
+    .brushstroke {
+        display: none;
+    }
+    
+    .products-section {
+        padding: 2rem 0;
+        margin: 0;
+    }
+    
+    .products-grid {
+        gap: 1rem;
+    }
+    
+    .products-title {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .product-card {
+        width: 150px;
+    }
+    
+    .product-image {
+        height: 150px;
+    }
+    
+    .product-name {
+        font-size: 0.9rem;
+    }
+    
+    .product-price {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding-top: 100px; /* Ainda menos padding para telas pequenas */
+    }
+    
+    .main-content.navbar-expanded {
+        padding-top: 40px; /* Mínimo padding para telas pequenas */
+    }
+    
+    .bottom-nav.expanded {
+        transform: translateY(-80px); /* Ajustado para telas pequenas */
+    }
+    
+    .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-link {
+        font-size: 0.8rem;
+    }
+    
+    .logo-image {
+        height: 45px;
+    }
+    
+    .collection-title {
+        font-size: 1.5rem;
+    }
+    
+    .cta-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .products-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .products-title {
+        font-size: 2rem;
+    }
+    
+    .product-card {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* Novidades Section */
+.novidades-section {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 0;
+    background: #EDA7BA;
+    width: 100%;
+    margin: 0;
+}
+
+.novidades-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.novidades-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+    font-family: 'Brasika Display', sans-serif;
+}
+
+.novidades-products {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.novidade-item {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 250px;
+    text-align: center;
+}
+
+.novidade-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.novidade-image {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.novidade-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.novidade-item:hover .novidade-image img {
+    transform: scale(1.05);
+}
+
+.novidade-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    font-family: 'Nunito', sans-serif;
+}
+
+.novidade-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #666;
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.novidades-button {
+    background: #760026;
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Quicksand', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.novidades-button:hover {
+    background: #8f0030;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(118, 0, 38, 0.4);
+}
+
+/* Responsive Design for Novidades */
+@media (max-width: 768px) {
+    .novidades-title {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .novidades-products {
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .novidade-item {
+        width: 200px;
+        padding: 1rem;
+    }
+    
+    .novidade-image {
+        height: 150px;
+    }
+    
+    .novidade-name {
+        font-size: 1rem;
+    }
+    
+    .novidade-price {
+        font-size: 1.1rem;
+    }
+    
+    .novidades-button {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .novidades-title {
+        font-size: 2rem;
+    }
+    
+    .novidades-products {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    
+    .novidade-item {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    padding: 3rem 0 0;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo-image {
+    height: 60px;
+    width: auto;
+    margin-bottom: 1rem;
+    filter: brightness(0) invert(1);
+}
+
+.footer-tagline {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #ecf0f1;
+    margin: 0;
+    font-weight: 500;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-title {
+    font-family: 'Brasika Display', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-link {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer-link:hover {
+    color: #e67e22;
+    transform: translateX(5px);
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.footer-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.footer-social-link:hover {
+    background: #e67e22;
+    transform: translateY(-2px);
+}
+
+.footer-newsletter {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.newsletter-title {
+    font-family: 'Brasika Display', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.newsletter-text {
+    color: #bdc3c7;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-family: 'Nunito', sans-serif;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.newsletter-input::placeholder {
+    color: #bdc3c7;
+}
+
+.newsletter-input:focus {
+    outline: none;
+    border-color: #e67e22;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.newsletter-button {
+    padding: 0.8rem 1.5rem;
+    background: #760026;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.newsletter-button:hover {
+    background: #8f0030;
+    transform: translateY(-1px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-copyright {
+    color: #bdc3c7;
+    font-size: 0.9rem;
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-legal-link {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-family: 'Nunito', sans-serif;
+    transition: color 0.3s ease;
+}
+
+.footer-legal-link:hover {
+    color: #e67e22;
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-logo {
+        align-items: center;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-legal {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 2rem 0 0;
+    }
+    
+    .footer-container {
+        padding: 0 1rem;
+    }
+    
+    .footer-legal {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
