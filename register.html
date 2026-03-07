@@ -12,26 +12,48 @@
     <header class="header">
         <nav class="top-nav" id="topNav">
             <div class="top-nav-container">
+                <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Abrir menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
                 <div class="logo">
                     <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="logo-image"></a>
                 </div>
+                <div class="top-nav-spacer"></div>
             </div>
         </nav>
         <nav class="bottom-nav">
             <div class="bottom-nav-container">
                 <div class="nav-links">
                     <a href="index.html" class="nav-link">Início</a>
+                    <a href="index.html#colecoes" class="nav-link">Coleções</a>
+                    <a href="index.html#destaques" class="nav-link">Destaques</a>
+                    <a href="index.html#novidades" class="nav-link">Novidades</a>
                     <a href="catalog.html" class="nav-link">Loja</a>
-                    <a href="cart.html" class="nav-link">Carrinho</a>
+                    <a href="#" class="nav-link" data-info-modal="contactos">Contactos</a>
                 </div>
                 <div class="nav-icons">
+                    <span id="navSearchContainer"></span>
                     <span id="navAuth"></span>
-                    <a href="https://www.instagram.com/tudo_em_linha/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
                 </div>
             </div>
         </nav>
     </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer" aria-hidden="true">
+        <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Fechar menu"><i class="fas fa-times"></i></button>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="mobile-menu-link">Início</a>
+            <a href="index.html#colecoes" class="mobile-menu-link">Coleções</a>
+            <a href="index.html#destaques" class="mobile-menu-link">Destaques</a>
+            <a href="index.html#novidades" class="mobile-menu-link">Novidades</a>
+            <a href="catalog.html" class="mobile-menu-link">Loja</a>
+            <a href="#" class="mobile-menu-link" data-info-modal="contactos">Contactos</a>
+            <div class="mobile-menu-actions">
+                <span id="mobileNavAuth"></span>
+                <a href="cart.html" class="mobile-menu-cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </nav>
+    </div>
 
     <main class="main-content main-content-inner">
         <section class="auth-section">
@@ -61,19 +83,78 @@
 
     <footer class="footer">
         <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="footer-logo-image"></a>
+                    <p class="footer-tagline">Nos fios, a nossa paixão</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Início</a></li>
+                        <li><a href="index.html#colecoes" class="footer-link">Coleções</a></li>
+                        <li><a href="index.html#destaques" class="footer-link">Destaques</a></li>
+                        <li><a href="index.html#novidades" class="footer-link">Novidades</a></li>
+                        <li><a href="catalog.html" class="footer-link">Loja</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Ajuda</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-info-modal="contactos">Contactos</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="tamanhos">Tamanhos</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="envio">Envio & Devoluções</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Siga-nos</h3>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/tudo_em_linha/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h4 class="newsletter-title">Newsletter</h4>
+                        <p class="newsletter-text">Receba as nossas novidades</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="O seu email" class="newsletter-input">
+                            <button class="newsletter-button">Subscrever</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="footer-bottom">
                 <div class="footer-bottom-content">
                     <p class="footer-copyright">&copy; 2024 Tudo em Linha. Todos os direitos reservados.</p>
+                    <div class="footer-legal">
+                        <a href="#" class="footer-legal-link" data-info-modal="privacy">Política de Privacidade</a>
+                        <a href="#" class="footer-legal-link" data-info-modal="terms">Termos de Serviço</a>
+                        <a href="#" class="footer-legal-link" data-info-modal="cookies">Cookies</a>
+                    </div>
                 </div>
             </div>
         </div>
     </footer>
 
+    <div id="infoModal" class="auth-modal hidden">
+        <div class="auth-modal-overlay"></div>
+        <div class="auth-modal-box info-modal-box">
+            <button type="button" class="auth-modal-close" id="infoModalClose" aria-label="Fechar">&times;</button>
+            <h2 class="auth-title" id="infoModalTitle"></h2>
+            <div class="info-modal-body" id="infoModalBody"></div>
+        </div>
+    </div>
+
     <script src="auth.js"></script>
     <script src="cart.js"></script>
+    <script src="nav-search.js"></script>
+    <script src="info-modals.js"></script>
+    <script src="mobile-menu.js"></script>
     <script>
         updateCartCount();
         updateNavbarAuth();
+        if (typeof initInfoModals === 'function') initInfoModals();
+        if (typeof initNavSearch === 'function') initNavSearch();
         document.getElementById('registerForm').addEventListener('submit', function(e) {
             e.preventDefault();
             var name = document.getElementById('regName').value.trim();
