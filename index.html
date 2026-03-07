@@ -8,19 +8,23 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Allura&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="page-index">
     <!-- Header -->
     <header class="header">
         <!-- Top Navbar - Logo Only -->
         <nav class="top-nav" id="topNav">
             <div class="top-nav-container">
+                <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
                 <div class="logo">
                     <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="logo-image"></a>
                 </div>
+                <div class="top-nav-spacer"></div>
             </div>
         </nav>
         
-        <!-- Bottom Navbar - Navigation Links -->
+        <!-- Bottom Navbar - Navigation Links (oculto no mobile, substituído pelo menu lateral) -->
         <nav class="bottom-nav">
             <div class="bottom-nav-container">
                 <div class="nav-links">
@@ -28,7 +32,7 @@
                     <a href="index.html#colecoes" class="nav-link">Coleções</a>
                     <a href="index.html#destaques" class="nav-link">Destaques</a>
                     <a href="index.html#novidades" class="nav-link">Novidades</a>
-                    <a href="catalog.html" class="nav-link">Catálogo</a>
+                    <a href="catalog.html" class="nav-link">Loja</a>
                     <a href="#" class="nav-link" data-info-modal="contactos">Contactos</a>
                 </div>
                 <div class="nav-icons">
@@ -42,6 +46,24 @@
             </div>
         </nav>
     </header>
+
+    <!-- Menu lateral (apenas mobile) -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer" aria-hidden="true">
+        <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Fechar menu"><i class="fas fa-times"></i></button>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="mobile-menu-link">Início</a>
+            <a href="index.html#colecoes" class="mobile-menu-link">Coleções</a>
+            <a href="index.html#destaques" class="mobile-menu-link">Destaques</a>
+            <a href="index.html#novidades" class="mobile-menu-link">Novidades</a>
+            <a href="catalog.html" class="mobile-menu-link">Loja</a>
+            <a href="#" class="mobile-menu-link" data-info-modal="contactos">Contactos</a>
+            <div class="mobile-menu-actions">
+                <span id="mobileNavAuth"></span>
+                <a href="cart.html" class="mobile-menu-cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </nav>
+    </div>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -113,7 +135,7 @@
                         <div class="colecao-card-content">
                             <h3 class="colecao-card-title">Mulheres – Descontraída</h3>
                             <p class="colecao-card-text">Descobre a nossa coleção de crochê descontraída, criada para mulheres que gostam de conforto, estilo e autenticidade no seu dia-a-dia. Cada peça combina simplicidade e personalidade, permitindo que te sintas confiante e bonita de forma natural. Porque a elegância não precisa de esforço, nasce simplesmente de seres tu mesma.</p>
-                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver no catálogo</a>
+                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver na loja</a>
                         </div>
                     </article>
                     <article class="colecao-card">
@@ -123,7 +145,7 @@
                         <div class="colecao-card-content">
                             <h3 class="colecao-card-title">Mulheres – Elegante e Luxo</h3>
                             <p class="colecao-card-text">Descobre a nossa coleção de crochê de luxo, feita para quem não tem medo de brilhar. Cada peça é uma declaração de poder, elegância e autenticidade. Veste o que te faz sentir confiante, ousada e livre. A moda é tua, o estilo é teu e a tua presença é impossível de ignorar.</p>
-                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver no catálogo</a>
+                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver na loja</a>
                         </div>
                     </article>
                     <article class="colecao-card">
@@ -133,7 +155,7 @@
                         <div class="colecao-card-content">
                             <h3 class="colecao-card-title">Homens</h3>
                             <p class="colecao-card-text">A nossa coleção masculina foi pensada para homens que valorizam estilo, autenticidade e presença. Cada peça combina conforto e design moderno, criando um equilíbrio entre simplicidade e personalidade. Porque o estilo masculino também merece destaque, confiança e identidade própria.</p>
-                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver no catálogo</a>
+                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver na loja</a>
                         </div>
                     </article>
                     <article class="colecao-card">
@@ -143,7 +165,7 @@
                         <div class="colecao-card-content">
                             <h3 class="colecao-card-title">Criança</h3>
                             <p class="colecao-card-text">A coleção infantil foi criada para juntar conforto, cor e criatividade. Cada peça permite que as crianças se sintam livres para brincar, explorar e expressar o seu estilo de forma divertida. Porque mesmo os mais pequenos merecem sentir-se especiais, confiantes e felizes no que vestem.</p>
-                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver no catálogo</a>
+                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver na loja</a>
                         </div>
                     </article>
                     <article class="colecao-card">
@@ -153,7 +175,7 @@
                         <div class="colecao-card-content">
                             <h3 class="colecao-card-title">Casa</h3>
                             <p class="colecao-card-text">Mais do que decoração, estas peças foram criadas para tornar os espaços mais acolhedores. A coleção de crochê para casa traz textura, detalhe artesanal e um toque especial a qualquer ambiente, ajudando a transformar cada espaço num lugar ainda mais confortável.</p>
-                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver no catálogo</a>
+                            <a href="catalog.html" class="cta-button colecao-card-btn">Ver na loja</a>
                         </div>
                     </article>
                 </div>
@@ -257,7 +279,7 @@
                         <button type="button" class="add-to-cart-btn">Adicionar ao carrinho</button>
                     </div>
                 </div>
-                <a href="catalog.html" class="novidades-button">Ver catálogo completo</a>
+                <a href="catalog.html" class="novidades-button">Ver loja completa</a>
             </div>
         </section>
     </main>
@@ -280,7 +302,7 @@
                         <li><a href="index.html#colecoes" class="footer-link">Coleções</a></li>
                         <li><a href="index.html#destaques" class="footer-link">Destaques</a></li>
                         <li><a href="index.html#novidades" class="footer-link">Novidades</a></li>
-                        <li><a href="catalog.html" class="footer-link">Catálogo</a></li>
+                        <li><a href="catalog.html" class="footer-link">Loja</a></li>
                         <li><a href="#" class="footer-link" data-info-modal="contactos">Contactos</a></li>
                     </ul>
                 </div>
@@ -389,6 +411,7 @@
     <script src="catalog.js"></script>
     <script src="nav-search.js"></script>
     <script src="info-modals.js"></script>
+    <script src="mobile-menu.js"></script>
     <script src="script.js"></script>
     <script>
         updateCartCount();

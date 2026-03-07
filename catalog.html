@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo - Tudo em Linha</title>
+    <title>Loja - Tudo em Linha</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Allura&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -13,9 +13,11 @@
     <header class="header">
         <nav class="top-nav" id="topNav">
             <div class="top-nav-container">
+                <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Abrir menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
                 <div class="logo">
                     <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="logo-image"></a>
                 </div>
+                <div class="top-nav-spacer"></div>
             </div>
         </nav>
         <nav class="bottom-nav">
@@ -24,7 +26,7 @@
                     <a href="index.html" class="nav-link">Início</a>
                     <a href="index.html#destaques" class="nav-link">Destaques</a>
                     <a href="index.html#novidades" class="nav-link">Novidades</a>
-                    <a href="catalog.html" class="nav-link nav-link-active">Catálogo</a>
+                    <a href="catalog.html" class="nav-link nav-link-active">Loja</a>
                     <a href="#" class="nav-link" data-info-modal="contactos">Contactos</a>
                 </div>
                 <div class="nav-icons">
@@ -39,10 +41,26 @@
         </nav>
     </header>
 
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer" aria-hidden="true">
+        <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Fechar menu"><i class="fas fa-times"></i></button>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="mobile-menu-link">Início</a>
+            <a href="index.html#colecoes" class="mobile-menu-link">Coleções</a>
+            <a href="index.html#destaques" class="mobile-menu-link">Destaques</a>
+            <a href="index.html#novidades" class="mobile-menu-link">Novidades</a>
+            <a href="catalog.html" class="mobile-menu-link">Loja</a>
+            <a href="#" class="mobile-menu-link" data-info-modal="contactos">Contactos</a>
+            <div class="mobile-menu-actions">
+                <span id="mobileNavAuth"></span>
+                <a href="cart.html" class="mobile-menu-cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </nav>
+    </div>
+
     <main class="main-content main-content-inner">
         <section class="catalog-section catalog-page-hero">
             <div class="catalog-container">
-                <h1 class="catalog-title">CATÁLOGO</h1>
                 <p class="catalog-subtitle">Coleções de crochet por categoria. Explore as nossas peças únicas.</p>
                 <div class="catalog-layout">
                     <aside class="catalog-sidebar">
@@ -50,7 +68,7 @@
                             <div class="catalog-toolbar-row">
                                 <div class="catalog-search-wrap">
                                     <i class="fas fa-search catalog-search-icon"></i>
-                                    <input type="text" id="catalogSearchInput" class="catalog-search-input" placeholder="Pesquisar no catálogo...">
+                                    <input type="text" id="catalogSearchInput" class="catalog-search-input" placeholder="Pesquisar na loja...">
                                 </div>
                             </div>
                             <div class="catalog-toolbar-row">
@@ -147,7 +165,7 @@
                         <li><a href="index.html" class="footer-link">Início</a></li>
                         <li><a href="index.html#destaques" class="footer-link">Destaques</a></li>
                         <li><a href="index.html#novidades" class="footer-link">Novidades</a></li>
-                        <li><a href="catalog.html" class="footer-link">Catálogo</a></li>
+                        <li><a href="catalog.html" class="footer-link">Loja</a></li>
                         <li><a href="#" class="footer-link" data-info-modal="contactos">Contactos</a></li>
                     </ul>
                 </div>
@@ -194,6 +212,7 @@
     <script src="nav-search.js"></script>
     <script src="info-modals.js"></script>
     <script src="script.js"></script>
+    <script src="mobile-menu.js"></script>
     <script>
         updateCartCount();
         updateNavbarAuth();

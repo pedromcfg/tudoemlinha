@@ -12,9 +12,11 @@
     <header class="header">
         <nav class="top-nav" id="topNav">
             <div class="top-nav-container">
+                <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Abrir menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
                 <div class="logo">
                     <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="logo-image"></a>
                 </div>
+                <div class="top-nav-spacer"></div>
             </div>
         </nav>
         <nav class="bottom-nav">
@@ -23,7 +25,7 @@
                     <a href="index.html" class="nav-link">Início</a>
                     <a href="index.html#destaques" class="nav-link">Destaques</a>
                     <a href="index.html#novidades" class="nav-link">Novidades</a>
-                    <a href="catalog.html" class="nav-link">Catálogo</a>
+                    <a href="catalog.html" class="nav-link">Loja</a>
                     <a href="#" class="nav-link" data-info-modal="contactos">Contactos</a>
                 </div>
                 <div class="nav-icons">
@@ -34,6 +36,23 @@
             </div>
         </nav>
     </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer" aria-hidden="true">
+        <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Fechar menu"><i class="fas fa-times"></i></button>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="mobile-menu-link">Início</a>
+            <a href="index.html#colecoes" class="mobile-menu-link">Coleções</a>
+            <a href="index.html#destaques" class="mobile-menu-link">Destaques</a>
+            <a href="index.html#novidades" class="mobile-menu-link">Novidades</a>
+            <a href="catalog.html" class="mobile-menu-link">Loja</a>
+            <a href="#" class="mobile-menu-link" data-info-modal="contactos">Contactos</a>
+            <div class="mobile-menu-actions">
+                <span id="mobileNavAuth"></span>
+                <a href="cart.html" class="mobile-menu-cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </nav>
+    </div>
 
     <main class="main-content main-content-inner">
         <section class="checkout-section">
@@ -127,7 +146,7 @@
                         <li><a href="index.html" class="footer-link">Início</a></li>
                         <li><a href="index.html#destaques" class="footer-link">Destaques</a></li>
                         <li><a href="index.html#novidades" class="footer-link">Novidades</a></li>
-                        <li><a href="catalog.html" class="footer-link">Catálogo</a></li>
+                        <li><a href="catalog.html" class="footer-link">Loja</a></li>
                         <li><a href="#" class="footer-link" data-info-modal="contactos">Contactos</a></li>
                     </ul>
                 </div>
@@ -165,8 +184,11 @@
     <script src="catalog.js"></script>
     <script src="nav-search.js"></script>
     <script src="info-modals.js"></script>
+    <script src="mobile-menu.js"></script>
     <script src="checkout.js"></script>
     <script>
+        updateCartCount();
+        if (typeof updateNavbarAuth === 'function') updateNavbarAuth();
         if (typeof initAuthModal === 'function') initAuthModal();
         if (typeof initNavSearch === 'function') initNavSearch();
         if (typeof initInfoModals === 'function') initInfoModals();

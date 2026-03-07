@@ -13,11 +13,17 @@ document.addEventListener('DOMContentLoaded', function() {
         
         isScrolling = true;
         requestAnimationFrame(() => {
+            var isMobile = window.innerWidth <= 768;
+            if (isMobile) {
+                lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                isScrolling = false;
+                return;
+            }
+            
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
             const scrollDirection = scrollTop > lastScrollTop ? 'down' : 'up';
             
             if (scrollTop > 50) {
-                // Scrolling down - hide top navbar and expand bottom navbar
                 if (!topNav.classList.contains('scrolled')) {
                     topNav.classList.add('scrolled');
                     topNav.classList.remove('visible');
@@ -26,7 +32,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     mainContent.classList.add('navbar-expanded');
                 }
             } else {
-                // At top - show top navbar and contract bottom navbar
                 if (topNav.classList.contains('scrolled')) {
                     topNav.classList.remove('scrolled');
                     topNav.classList.add('visible');

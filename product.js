@@ -39,7 +39,7 @@ function renderProductPage() {
     '<h1 class="product-detail-name">' + (item.name || '') + '</h1>' +
     '<p class="product-detail-price">' + (item.price || 0) + ' €</p>' +
     '<button type="button" class="cta-button add-to-cart-btn" id="productAddToCart">Adicionar ao carrinho</button>' +
-    '<a href="catalog.html" class="product-detail-back">← Voltar ao catálogo</a>' +
+    '<a href="catalog.html" class="product-detail-back">← Voltar à loja</a>' +
     '</div>' +
     '</div>';
   document.title = (item.name || 'Produto') + ' - Tudo em Linha';

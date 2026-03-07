@@ -12,7 +12,7 @@ function renderCheckout() {
     if (formBlock) formBlock.classList.add('hidden');
     if (successBlock) {
       successBlock.classList.remove('hidden');
-      successBlock.innerHTML = '<p>O carrinho está vazio.</p><a href="catalog.html" class="cta-button">Ver catálogo</a>';
+      successBlock.innerHTML = '<p>O carrinho está vazio.</p><a href="catalog.html" class="cta-button">Ver loja</a>';
     }
     return;
   }

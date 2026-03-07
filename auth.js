@@ -56,25 +56,41 @@ function logout() {
 }
 
 function updateNavbarAuth() {
-  const container = document.getElementById('navAuth');
-  if (!container) return;
-  const user = getCurrentUser();
+  var containers = [document.getElementById('navAuth'), document.getElementById('mobileNavAuth')].filter(Boolean);
+  if (containers.length === 0) return;
+  var user = getCurrentUser();
+  var html;
   if (user) {
-    container.innerHTML = '<div class="nav-user-dropdown">' +
-      '<button type="button" class="nav-login-btn nav-user-trigger" id="navUserTrigger" aria-expanded="false" aria-haspopup="true">' + user.name + ' <i class="fas fa-chevron-down"></i></button>' +
-      '<div class="nav-user-menu" id="navUserMenu">' +
-      '<a href="#" class="nav-user-menu-item" id="navLogout"><i class="fas fa-sign-out-alt"></i> Sair</a>' +
+    html = '<div class="nav-user-dropdown">' +
+      '<button type="button" class="nav-login-btn nav-user-trigger" aria-expanded="false" aria-haspopup="true">' + user.name + ' <i class="fas fa-chevron-down"></i></button>' +
+      '<div class="nav-user-menu">' +
+      '<a href="#" class="nav-user-menu-item nav-logout-link"><i class="fas fa-sign-out-alt"></i> Sair</a>' +
       '</div></div>';
-    const trigger = document.getElementById('navUserTrigger');
-    const menu = document.getElementById('navUserMenu');
-    const logoutBtn = document.getElementById('navLogout');
-    if (trigger && menu) {
-      trigger.addEventListener('click', function(e) { e.stopPropagation(); menu.classList.toggle('open'); trigger.setAttribute('aria-expanded', menu.classList.contains('open')); });
-      document.addEventListener('click', function() { menu.classList.remove('open'); trigger.setAttribute('aria-expanded', 'false'); });
-    }
-    if (logoutBtn) logoutBtn.addEventListener('click', function(e) { e.preventDefault(); logout(); menu.classList.remove('open'); window.location.href = 'index.html'; });
   } else {
-    container.innerHTML = '<button type="button" class="nav-login-btn" data-auth-modal="login" id="navLoginBtn">Login</button>';
+    html = '<button type="button" class="nav-login-btn" data-auth-modal="login">Login</button>';
+  }
+  containers.forEach(function(container) {
+    container.innerHTML = html;
+  });
+  if (user) {
+    document.querySelectorAll('.nav-user-trigger').forEach(function(trigger) {
+      var menu = trigger.nextElementSibling;
+      if (menu && menu.classList.contains('nav-user-menu')) {
+        trigger.addEventListener('click', function(e) { e.stopPropagation(); menu.classList.toggle('open'); trigger.setAttribute('aria-expanded', menu.classList.contains('open')); });
+      }
+    });
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.nav-user-menu.open').forEach(function(m) { m.classList.remove('open'); });
+      document.querySelectorAll('.nav-user-trigger').forEach(function(t) { t.setAttribute('aria-expanded', 'false'); });
+    });
+    document.querySelectorAll('.nav-logout-link').forEach(function(logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        logout();
+        document.querySelectorAll('.nav-user-menu').forEach(function(m) { m.classList.remove('open'); });
+        window.location.href = 'index.html';
+      });
+    });
   }
 }
 

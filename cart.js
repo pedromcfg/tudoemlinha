@@ -58,8 +58,8 @@ function clearCart() {
 }
 
 function updateCartCount() {
-  const el = document.querySelector('.cart-count');
-  if (el) el.textContent = getCartCount();
+  const count = getCartCount();
+  document.querySelectorAll('.cart-count').forEach(function(el) { el.textContent = count; });
 }
 
 function saveOrder(deliveryInfo) {
