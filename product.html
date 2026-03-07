@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto - Tudo em Linha</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-product">
+    <header class="header">
+        <nav class="top-nav" id="topNav">
+            <div class="top-nav-container">
+                <div class="logo">
+                    <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="logo-image"></a>
+                </div>
+            </div>
+        </nav>
+        <nav class="bottom-nav">
+            <div class="bottom-nav-container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="index.html#destaques" class="nav-link">Destaques</a>
+                    <a href="index.html#novidades" class="nav-link">Novidades</a>
+                    <a href="catalog.html" class="nav-link">Catálogo</a>
+                    <a href="#" class="nav-link" data-info-modal="contactos">Contactos</a>
+                </div>
+                <div class="nav-icons">
+                    <span id="navSearchContainer"></span>
+                    <span id="navAuth"></span>
+                    <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content main-content-inner">
+        <section class="product-section">
+            <div id="productContent" class="product-container">
+                <p class="product-loading">A carregar...</p>
+            </div>
+            <div id="productNotFound" class="product-not-found hidden">
+                <p>Produto não encontrado.</p>
+                <a href="catalog.html" class="cta-button">Ver catálogo</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="infoModal" class="auth-modal hidden">
+        <div class="auth-modal-overlay"></div>
+        <div class="auth-modal-box info-modal-box">
+            <button type="button" class="auth-modal-close" id="infoModalClose" aria-label="Fechar">&times;</button>
+            <h2 class="auth-title" id="infoModalTitle"></h2>
+            <div class="info-modal-body" id="infoModalBody"></div>
+        </div>
+    </div>
+    <div id="authModal" class="auth-modal hidden">
+        <div class="auth-modal-overlay"></div>
+        <div class="auth-modal-box">
+            <button type="button" class="auth-modal-close" aria-label="Fechar">&times;</button>
+            <div id="authModalLogin" class="auth-modal-panel">
+                <h2 class="auth-title">Entrar</h2>
+                <p class="auth-subtitle">Aceda à sua conta (demonstrativo)</p>
+                <form id="authLoginForm" class="auth-form">
+                    <div class="form-group"><label for="authLoginEmail">Email</label><input type="email" id="authLoginEmail" required placeholder="o seu email"></div>
+                    <div class="form-group"><label for="authLoginPassword">Palavra-passe</label><input type="password" id="authLoginPassword" required placeholder="••••••••"></div>
+                    <p id="authLoginError" class="auth-error hidden"></p>
+                    <button type="submit" class="auth-button">Entrar</button>
+                </form>
+                <p class="auth-footer">Ainda não tem conta? <a href="#" id="authShowRegister">Registe-se</a></p>
+            </div>
+            <div id="authModalRegister" class="auth-modal-panel hidden">
+                <h2 class="auth-title">Registar</h2>
+                <p class="auth-subtitle">Crie uma conta (demonstrativo)</p>
+                <form id="authRegisterForm" class="auth-form">
+                    <div class="form-group"><label for="authRegName">Nome</label><input type="text" id="authRegName" required placeholder="o seu nome"></div>
+                    <div class="form-group"><label for="authRegEmail">Email</label><input type="email" id="authRegEmail" required placeholder="o seu email"></div>
+                    <div class="form-group"><label for="authRegPassword">Palavra-passe</label><input type="password" id="authRegPassword" required minlength="4" placeholder="mín. 4 caracteres"></div>
+                    <p id="authRegisterError" class="auth-error hidden"></p>
+                    <button type="submit" class="auth-button">Criar conta</button>
+                </form>
+                <p class="auth-footer">Já tem conta? <a href="#" id="authShowLogin">Entrar</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="footer-logo-image"></a>
+                    <p class="footer-tagline">Nos fios, a nossa paixão</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Início</a></li>
+                        <li><a href="index.html#destaques" class="footer-link">Destaques</a></li>
+                        <li><a href="index.html#novidades" class="footer-link">Novidades</a></li>
+                        <li><a href="catalog.html" class="footer-link">Catálogo</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Ajuda</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-info-modal="contactos">Contactos</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="tamanhos">Tamanhos</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="envio">Envio & Devoluções</a></li>
+                        <li><a href="#" class="footer-link" data-info-modal="faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Siga-nos</h3>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/tudo_em_linha/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="footer-copyright">&copy; 2024 Tudo em Linha. Todos os direitos reservados.</p>
+                    <div class="footer-legal">
+                        <a href="#" class="footer-legal-link" data-info-modal="privacy">Política de Privacidade</a>
+                        <a href="#" class="footer-legal-link" data-info-modal="terms">Termos de Serviço</a>
+                        <a href="#" class="footer-legal-link" data-info-modal="cookies">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="catalog.js"></script>
+    <script src="product.js"></script>
+    <script src="nav-search.js"></script>
+    <script src="info-modals.js"></script>
+    <script>
+        updateCartCount();
+        updateNavbarAuth();
+        if (typeof initAuthModal === 'function') initAuthModal();
+        if (typeof initNavSearch === 'function') initNavSearch();
+        if (typeof initInfoModals === 'function') initInfoModals();
+        if (typeof renderProductPage === 'function') renderProductPage();
+    </script>
+</body>
+</html>

@@ -54,15 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
     topNav.classList.add('visible');
     bottomNav.classList.add('contracted');
     
-    // Smooth scroll para links de navegação
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            // Aqui você pode adicionar lógica para navegar para seções específicas
-            console.log('Navegando para:', this.textContent);
-        });
-    });
+    // Links da navbar navegam normalmente (index.html, catalog.html, âncoras #destaques, #novidades)
 
     // Animação dos brushstrokes
     const brushstrokes = document.querySelectorAll('.brushstroke');
@@ -86,52 +78,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Interação com o botão CTA
-    const ctaButton = document.querySelector('.cta-button');
-    if (ctaButton) {
-        ctaButton.addEventListener('click', function() {
-            // Adicionar efeito de ripple
-            const ripple = document.createElement('span');
-            ripple.classList.add('ripple');
-            this.appendChild(ripple);
-            
-            // Remover o ripple após a animação
-            setTimeout(() => {
-                ripple.remove();
-            }, 600);
-            
-            // Aqui você pode adicionar lógica para redirecionar ou mostrar mais produtos
-            console.log('Botão CTA clicado!');
-        });
-    }
+    // CTA "Explorar Coleções" e botão Novidades são links para catalog.html (sem lógica extra)
 
-    // Contador do carrinho (simulação)
-    const cartCount = document.querySelector('.cart-count');
-    let cartItems = 0;
-
-    // Simular adição de itens ao carrinho
-    function updateCartCount() {
-        cartCount.textContent = cartItems;
-        if (cartItems > 0) {
-            cartCount.style.background = '#e67e22';
-        } else {
-            cartCount.style.background = '#e67e22';
-        }
-    }
-
-    // Adicionar itens ao carrinho quando clicar nos cards
-    heroCards.forEach(card => {
-        card.addEventListener('click', function() {
-            cartItems++;
-            updateCartCount();
-            
-            // Adicionar feedback visual
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                this.style.transform = '';
-            }, 150);
-        });
-    });
+    // Carrinho e auth são geridos por cart.js e auth.js (LocalStorage)
 
     // Animações de entrada dos elementos
     const observerOptions = {
@@ -281,5 +230,115 @@ document.addEventListener('DOMContentLoaded', function() {
             carouselContainer.addEventListener('mouseenter', stopCarousel);
             carouselContainer.addEventListener('mouseleave', startCarousel);
         }
+    }
+
+    // Catálogo - pesquisa, filtros, ordenação, slider de preços, links para produto
+    if (typeof CATALOG !== 'undefined') {
+        const catalogGrid = document.getElementById('catalogGrid');
+        const catalogEmpty = document.getElementById('catalogEmpty');
+        const catalogSearchInput = document.getElementById('catalogSearchInput');
+        const catalogCategorySelect = document.getElementById('catalogCategorySelect');
+        const catalogSortSelect = document.getElementById('catalogSortSelect');
+        const catalogPriceMinSlider = document.getElementById('catalogPriceMinSlider');
+        const catalogPriceMaxSlider = document.getElementById('catalogPriceMaxSlider');
+        const catalogPriceMinLabel = document.getElementById('catalogPriceMin');
+        const catalogPriceMaxLabel = document.getElementById('catalogPriceMax');
+
+        function getImagePath(folder, imageName) {
+            var folderParts = (folder || '').split('/').map(function(p) { return encodeURIComponent(p); });
+            return 'img/roupa/' + folderParts.join('/') + '/' + encodeURIComponent(imageName);
+        }
+
+        function getCatalogEntries() {
+            var list = [];
+            CATALOG.forEach(function(category, catIndex) {
+                category.items.forEach(function(item, itemIndex) {
+                    list.push({ category: category, catIndex: catIndex, item: item, itemIndex: itemIndex });
+                });
+            });
+            return list;
+        }
+
+        function getFilteredAndSorted() {
+            var categoryId = catalogCategorySelect ? catalogCategorySelect.value : '';
+            var search = (catalogSearchInput && catalogSearchInput.value) ? catalogSearchInput.value.toLowerCase().trim() : '';
+            var sort = catalogSortSelect ? catalogSortSelect.value : 'default';
+            var priceMin = catalogPriceMinSlider ? parseInt(catalogPriceMinSlider.value, 10) : 0;
+            var priceMax = catalogPriceMaxSlider ? parseInt(catalogPriceMaxSlider.value, 10) : 200;
+            var list = getCatalogEntries();
+            if (categoryId) list = list.filter(function(e) { return e.category.id === categoryId; });
+            if (search) list = list.filter(function(e) {
+                return e.item.name.toLowerCase().indexOf(search) !== -1 || e.category.name.toLowerCase().indexOf(search) !== -1;
+            });
+            list = list.filter(function(e) { return e.item.price >= priceMin && e.item.price <= priceMax; });
+            if (sort === 'price-asc') list.sort(function(a, b) { return a.item.price - b.item.price; });
+            else if (sort === 'price-desc') list.sort(function(a, b) { return b.item.price - a.item.price; });
+            else if (sort === 'name-asc') list.sort(function(a, b) { return (a.item.name || '').localeCompare(b.item.name || ''); });
+            else if (sort === 'name-desc') list.sort(function(a, b) { return (b.item.name || '').localeCompare(a.item.name || ''); });
+            return list;
+        }
+
+        function renderCatalog() {
+            if (!catalogGrid) return;
+            var list = getFilteredAndSorted();
+            catalogGrid.innerHTML = '';
+            list.forEach(function(entry) {
+                var category = entry.category;
+                var item = entry.item;
+                var imgPath = getImagePath(category.folder, item.image);
+                var productUrl = 'product.html?cat=' + entry.catIndex + '&idx=' + entry.itemIndex;
+                var card = document.createElement('div');
+                card.className = 'catalog-card';
+                card.innerHTML =
+                    '<a href="' + productUrl + '" class="catalog-card-link">' +
+                    '<div class="catalog-card-image">' +
+                    '<img src="' + imgPath + '" alt="' + (item.name || '').replace(/"/g, '&quot;') + '" loading="lazy" onerror="this.style.background=\'#eee\';this.onerror=null;">' +
+                    '</div>' +
+                    '<div class="catalog-card-info">' +
+                    '<h3 class="catalog-card-name">' + (item.name || '') + '</h3>' +
+                    '<p class="catalog-card-price">' + item.price + ' €</p>' +
+                    '</div></a>' +
+                    '<button type="button" class="add-to-cart-btn catalog-card-add">Adicionar ao carrinho</button>';
+                catalogGrid.appendChild(card);
+                var addBtn = card.querySelector('.catalog-card-add');
+                if (addBtn && typeof addToCart === 'function') {
+                    addBtn.addEventListener('click', function(ev) {
+                        ev.preventDefault();
+                        ev.stopPropagation();
+                        addToCart({ name: item.name, price: item.price, image: item.image, folder: category.folder });
+                    });
+                }
+            });
+            if (catalogEmpty) catalogEmpty.classList.toggle('hidden', list.length > 0);
+        }
+
+        function initCatalogToolbar() {
+            if (catalogCategorySelect) {
+                CATALOG.forEach(function(category) {
+                    if (category.items.length === 0) return;
+                    var opt = document.createElement('option');
+                    opt.value = category.id;
+                    opt.textContent = category.name;
+                    catalogCategorySelect.appendChild(opt);
+                });
+            }
+            var maxPrice = 200;
+            getCatalogEntries().forEach(function(e) { if (e.item.price > maxPrice) maxPrice = e.item.price; });
+            if (catalogPriceMinSlider) { catalogPriceMinSlider.max = maxPrice; }
+            if (catalogPriceMaxSlider) { catalogPriceMaxSlider.max = maxPrice; catalogPriceMaxSlider.value = maxPrice; }
+            if (catalogPriceMaxLabel) catalogPriceMaxLabel.textContent = maxPrice;
+            function updatePriceLabels() {
+                if (catalogPriceMinLabel) catalogPriceMinLabel.textContent = catalogPriceMinSlider ? catalogPriceMinSlider.value : 0;
+                if (catalogPriceMaxLabel) catalogPriceMaxLabel.textContent = catalogPriceMaxSlider ? catalogPriceMaxSlider.value : maxPrice;
+            }
+            if (catalogPriceMinSlider) catalogPriceMinSlider.addEventListener('input', function() { updatePriceLabels(); renderCatalog(); });
+            if (catalogPriceMaxSlider) catalogPriceMaxSlider.addEventListener('input', function() { updatePriceLabels(); renderCatalog(); });
+            if (catalogSearchInput) catalogSearchInput.addEventListener('input', function() { renderCatalog(); });
+            if (catalogCategorySelect) catalogCategorySelect.addEventListener('change', function() { renderCatalog(); });
+            if (catalogSortSelect) catalogSortSelect.addEventListener('change', function() { renderCatalog(); });
+        }
+
+        initCatalogToolbar();
+        renderCatalog();
     }
 });

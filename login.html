@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Tudo em Linha</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-auth">
+    <header class="header">
+        <nav class="top-nav" id="topNav">
+            <div class="top-nav-container">
+                <div class="logo">
+                    <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="logo-image"></a>
+                </div>
+            </div>
+        </nav>
+        <nav class="bottom-nav">
+            <div class="bottom-nav-container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="catalog.html" class="nav-link">Catálogo</a>
+                    <a href="cart.html" class="nav-link">Carrinho</a>
+                </div>
+                <div class="nav-icons">
+                    <span id="navAuth"></span>
+                    <a href="https://www.instagram.com/tudo_em_linha/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content main-content-inner">
+        <section class="auth-section">
+            <div class="auth-container">
+                <h1 class="auth-title">Entrar</h1>
+                <p class="auth-subtitle">Aceda à sua conta (demonstrativo)</p>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required placeholder="o seu email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Palavra-passe</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <p id="loginError" class="auth-error hidden"></p>
+                    <button type="submit" class="auth-button">Entrar</button>
+                </form>
+                <p class="auth-footer">Ainda não tem conta? <a href="register.html">Registe-se</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="footer-copyright">&copy; 2024 Tudo em Linha. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        updateCartCount();
+        updateNavbarAuth();
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var email = document.getElementById('loginEmail').value;
+            var password = document.getElementById('loginPassword').value;
+            var errEl = document.getElementById('loginError');
+            var r = login(email, password);
+            if (r.ok) {
+                window.location.href = 'index.html';
+            } else {
+                errEl.textContent = r.msg;
+                errEl.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registar - Tudo em Linha</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-auth">
+    <header class="header">
+        <nav class="top-nav" id="topNav">
+            <div class="top-nav-container">
+                <div class="logo">
+                    <a href="index.html"><img src="img/logo2.png" alt="Tudo em Linha" class="logo-image"></a>
+                </div>
+            </div>
+        </nav>
+        <nav class="bottom-nav">
+            <div class="bottom-nav-container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="catalog.html" class="nav-link">Catálogo</a>
+                    <a href="cart.html" class="nav-link">Carrinho</a>
+                </div>
+                <div class="nav-icons">
+                    <span id="navAuth"></span>
+                    <a href="https://www.instagram.com/tudo_em_linha/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content main-content-inner">
+        <section class="auth-section">
+            <div class="auth-container">
+                <h1 class="auth-title">Registar</h1>
+                <p class="auth-subtitle">Crie uma conta (demonstrativo, dados em LocalStorage)</p>
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="regName">Nome</label>
+                        <input type="text" id="regName" required placeholder="o seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required placeholder="o seu email">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Palavra-passe</label>
+                        <input type="password" id="regPassword" required minlength="4" placeholder="mín. 4 caracteres">
+                    </div>
+                    <p id="registerError" class="auth-error hidden"></p>
+                    <button type="submit" class="auth-button">Criar conta</button>
+                </form>
+                <p class="auth-footer">Já tem conta? <a href="login.html">Entrar</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="footer-copyright">&copy; 2024 Tudo em Linha. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        updateCartCount();
+        updateNavbarAuth();
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = document.getElementById('regName').value.trim();
+            var email = document.getElementById('regEmail').value.trim();
+            var password = document.getElementById('regPassword').value;
+            var errEl = document.getElementById('registerError');
+            var r = register(name, email, password);
+            if (r.ok) {
+                window.location.href = 'index.html';
+            } else {
+                errEl.textContent = r.msg;
+                errEl.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
