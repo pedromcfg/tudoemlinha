@@ -326,6 +326,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     opt.textContent = category.name;
                     catalogCategorySelect.appendChild(opt);
                 });
+                // Pré-seleção da categoria a partir do URL (ex.: catalog.html?category=bikinis)
+                var params = new URLSearchParams(window.location.search);
+                var initialCategory = params.get('category');
+                if (initialCategory) {
+                    for (var i = 0; i < catalogCategorySelect.options.length; i++) {
+                        if (catalogCategorySelect.options[i].value === initialCategory) {
+                            catalogCategorySelect.value = initialCategory;
+                            break;
+                        }
+                    }
+                }
             }
             var maxPrice = 200;
             getCatalogEntries().forEach(function(e) { if (e.item.price > maxPrice) maxPrice = e.item.price; });
