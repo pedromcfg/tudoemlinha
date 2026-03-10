@@ -2221,6 +2221,45 @@ body::-webkit-scrollbar {
     color: #760026;
     margin-bottom: 1.5rem;
 }
+.product-detail-size {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+}
+
+.product-detail-size label {
+    font-weight: 500;
+}
+
+.product-size-select {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+}
+
+.product-size-help {
+    background: none;
+    border: none;
+    color: #760026;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.product-size-help:hover {
+    opacity: 0.8;
+}
+
+.cart-row-size {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0.25rem 0 0.5rem;
+}
 .product-detail .add-to-cart-btn {
     width: auto;
     padding: 0.75rem 1.5rem;

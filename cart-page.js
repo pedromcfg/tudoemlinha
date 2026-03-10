@@ -31,6 +31,7 @@ function renderCartPage() {
       '</div>' +
       '<div class="cart-row-info">' +
       '<h3 class="cart-row-name">' + (item.name || '') + '</h3>' +
+      (item.size ? '<p class="cart-row-size">Tamanho: ' + item.size + '</p>' : '') +
       '<p class="cart-row-price">' + (item.price || 0) + ' € × ' + qty + ' = ' + ((item.price || 0) * qty).toFixed(2) + ' €</p>' +
       '<div class="cart-row-qty">' +
       '<button type="button" class="qty-btn" data-action="minus">−</button>' +

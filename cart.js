@@ -21,13 +21,19 @@ function saveCart(cart) {
 
 function addToCart(item) {
   const cart = getCart();
-  const existing = cart.find(x => x.name === item.name && x.price === item.price && (x.image === item.image || !item.image));
+  const existing = cart.find(x =>
+    x.name === item.name &&
+    x.price === item.price &&
+    (x.image === item.image || !item.image) &&
+    (x.size || '') === (item.size || '')
+  );
   if (existing) existing.quantity = (existing.quantity || 1) + 1;
   else cart.push({
     name: item.name,
     price: item.price,
     image: item.image || '',
     folder: item.folder || '',
+    size: item.size || '',
     quantity: 1
   });
   saveCart(cart);
