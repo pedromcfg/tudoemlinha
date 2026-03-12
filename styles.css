@@ -1881,6 +1881,70 @@ body::-webkit-scrollbar {
     background: #f5f5f5;
     min-height: 50vh;
 }
+.personal-form .form-group {
+    margin-bottom: 1rem;
+}
+.personal-form label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+.personal-form input[type="file"],
+.personal-form textarea,
+.personal-form select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+}
+.personal-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.personal-colors-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.personal-color {
+    flex: 1 1 150px;
+}
+.personal-size-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+.personal-size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.personal-size-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #f5f5f5;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.9rem;
+}
+.personal-help-text {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0.5rem 0 1rem;
+}
+.personal-help-text a {
+    color: #760026;
+    font-weight: 600;
+}
+.personal-help-text a:hover {
+    text-decoration: underline;
+}
+.personal-submit {
+    margin-top: 0.5rem;
+}
 .auth-container {
     max-width: 400px;
     margin: 0 auto;
@@ -2220,6 +2284,45 @@ body::-webkit-scrollbar {
     font-weight: 700;
     color: #760026;
     margin-bottom: 1.5rem;
+}
+.product-detail-size {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+}
+
+.product-detail-size label {
+    font-weight: 500;
+}
+
+.product-size-select {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+}
+
+.product-size-help {
+    background: none;
+    border: none;
+    color: #760026;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.product-size-help:hover {
+    opacity: 0.8;
+}
+
+.cart-row-size {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0.25rem 0 0.5rem;
 }
 .product-detail-size {
     margin-bottom: 1.5rem;

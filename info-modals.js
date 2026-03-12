@@ -44,6 +44,58 @@ var INFO_MODALS = {
       '<strong>XL</strong> – Peito 98–102 cm, Cintura 80–84 cm, Ancas 104–108 cm</p>' +
       '<h4>Roupa (criança)</h4><p>Consulte a tabela específica por peça. As nossas peças em crochet podem ter medidas únicas; em caso de dúvida contacte-nos.</p>' +
       '<p><em>Medidas em centímetros. Tolerância ± 2 cm.</em></p>'
+      },
+  personalizacao: {
+    title: 'Pedido de personalização',
+    body:
+      '<form id="personalForm" class="personal-form">' +
+      '<div class="form-group">' +
+      '<label for="personalPhoto">Foto de referência (opcional)</label>' +
+      '<input type="file" id="personalPhoto" name="photo" accept="image/*">' +
+      '</div>' +
+      '<div class="form-group">' +
+      '<label for="personalDescription">Descrição da peça</label>' +
+      '<textarea id="personalDescription" name="description" rows="4" placeholder="Descreva a peça que pretende, detalhes, acabamentos, etc." required></textarea>' +
+      '</div>' +
+      '<div class="form-group personal-colors-row">' +
+      '<div class="personal-color">' +
+      '<label for="primaryColor">Cor primária</label>' +
+      '<select id="primaryColor" name="primaryColor" required>' +
+      '<option value="" disabled selected>Escolha a cor</option>' +
+      '<option value="bordeaux">Bordeaux</option>' +
+      '<option value="creme">Creme</option>' +
+      '<option value="areia">Areia</option>' +
+      '<option value="branco">Branco</option>' +
+      '<option value="preto">Preto</option>' +
+      '<option value="azul-mar">Azul mar</option>' +
+      '</select>' +
+      '</div>' +
+      '<div class="personal-color">' +
+      '<label for="secondaryColor">Cor secundária</label>' +
+      '<select id="secondaryColor" name="secondaryColor">' +
+      '<option value="" selected>Opcional</option>' +
+      '<option value="bordeaux">Bordeaux</option>' +
+      '<option value="creme">Creme</option>' +
+      '<option value="areia">Areia</option>' +
+      '<option value="branco">Branco</option>' +
+      '<option value="preto">Preto</option>' +
+      '<option value="azul-mar">Azul mar</option>' +
+      '</select>' +
+      '</div>' +
+      '</div>' +
+      '<div class="form-group">' +
+      '<span class="personal-size-label">Escolher tamanho</span>' +
+      '<div class="personal-size-options">' +
+      '<label><input type="radio" name="size" value="XS" required> XS</label>' +
+      '<label><input type="radio" name="size" value="S"> S</label>' +
+      '<label><input type="radio" name="size" value="M"> M</label>' +
+      '<label><input type="radio" name="size" value="L"> L</label>' +
+      '<label><input type="radio" name="size" value="XL"> XL</label>' +
+      '</div>' +
+      '</div>' +
+      '<p class="personal-help-text">Se tiver dúvidas, <a href="#" data-info-modal="contactos">contacte-nos</a>!</p>' +
+      '<button type="submit" class="cta-button personal-submit">Enviar pedido</button>' +
+      '</form>'
   },
   envio: {
     title: 'Envio & Devoluções',
@@ -72,6 +124,19 @@ function openInfoModal(id) {
   if (!modal || !titleEl || !bodyEl) return;
   titleEl.textContent = data.title;
   bodyEl.innerHTML = data.body;
+  // Inicializar interações específicas do modal de personalização
+  if (id === 'personalizacao') {
+    var form = document.getElementById('personalForm');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Pedido de personalização enviado (modo demonstrativo). Entraremos em contacto consigo pelos canais habituais.');
+        closeInfoModal();
+      });
+    }
+    // Reaplicar listeners para links de contactos dentro do modal
+    initInfoModals();
+  }
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
