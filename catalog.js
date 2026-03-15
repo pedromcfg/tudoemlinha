@@ -113,7 +113,7 @@ const CATALOG = [
     folder: 'Conjuntos',
     items: [
       { name: 'Candy Wave Set', price: 70, image: 'Candy Wave Set 70€.jpg' },
-      { name: 'Color Muse', price: 60, image: 'Color Muse 60€.jpg' },
+      { name: 'Color Muse Set', price: 60, image: 'Color Muse 60€.jpg' },
       { name: 'Lolipop Set', price: 70, image: 'Lolipop Set 70€.jpg' },
       { name: 'Ocean Set', price: 75, image: 'Ocean Set 75€.jpg' },
       { name: 'Summer Lounge Set', price: 50, image: 'Summer Lounge Set 50€.jpg' },
@@ -227,7 +227,7 @@ const CATALOG = [
     folder: 'Vestidos',
     items: [
       { name: 'Bebel Dress', price: 65, image: 'Bebel dress 65€.jpg' },
-      { name: 'Color Muse', price: 75, image: 'Color Muse 75€.jpeg' },
+      { name: 'Color Muse', price: 75, image: 'Color Muse 75€pg.jpeg' },
       { name: 'Honey Glow', price: 85, image: 'Honey Glow 85€.jpg' },
       { name: 'Papaya Club', price: 90, image: 'Papaya Club 90€.jpg' },
       { name: 'Sunset Flow', price: 95, image: 'Sunset Flow 95€.jpg' }
